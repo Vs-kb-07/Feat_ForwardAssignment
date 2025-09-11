@@ -106,7 +106,7 @@
       <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
     </scg:List>
   </TextExpression.ReferencesForImplementation>
-  <StateMachine InitialState="{x:Reference __ReferenceID3}" sap2010:Annotation.AnnotationText="Process Title :- Feat_ForwardAssignment&#xA;Process Discription :- In This  process bot assign the promocode which is in &quot; workbook2- forword&quot; to the user which is in &quot;workbook1-tracker &quot; with current date and also update the forword workbook2 with user's details like name,title&#xA;Developer:- Ankit Singh  jr.RPA Developer at featSystems  Contact:-ankit.singh@featsystems.com" DisplayName="General Business Process" sap:VirtualizedContainerService.HintSize="743.2871287128713,475.2475247524753" sap2010:WorkflowViewState.IdRef="StateMachine_1">
+  <StateMachine InitialState="{x:Reference __ReferenceID3}" sap2010:Annotation.AnnotationText="Process Title :- Feat_ForwardAssignment&#xA;Process Discription :- In This  process bot assign the promocode which is in &quot; workbook2- forword&quot; to the user which is in &quot;workbook1-tracker &quot; with current date and also update the forword workbook2 with user's details like name,title&#xA;Developer:- Ankit Singh  jr.RPA Developer   Contact:-ankit.singh@featsystems.com" DisplayName="General Business Process" sap:VirtualizedContainerService.HintSize="743.2871287128713,475.2475247524753" sap2010:WorkflowViewState.IdRef="StateMachine_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>

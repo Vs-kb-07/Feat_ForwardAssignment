@@ -1,8 +1,8 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="Initialize_Applications" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="Initialize_Applications" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:f="clr-namespace:Feat_ForwordAssignment;assembly=DataService.Feat_ForwordAssignment" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:uda="clr-namespace:UiPath.DataService.Activities;assembly=UiPath.DataService.Activities.Core" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property sap2010:Annotation.AnnotationText="Dictionary structure to store configuration data of the process (settings, constants and assets)." Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
-    <x:Property Name="out_dict_AllExcel_data" Type="OutArgument(scg:Dictionary(x:String, sd:DataTable))" />
-    <x:Property Name="out_list_totaltransaction" Type="OutArgument(scg:List(sd:DataRow))" />
+    <x:Property Name="inout_dtTransactions" Type="InOutArgument(sd:DataTable)" />
+    <x:Property Name="out_total" Type="OutArgument(x:String)" />
   </x:Members>
   <VisualBasic.Settings>
     <x:Null />
@@ -46,6 +46,10 @@
       <x:String>UiPath.Platform.ResourceHandling</x:String>
       <x:String>UiPath.Excel.Activities</x:String>
       <x:String>System.Numerics</x:String>
+      <x:String>UiPath.DataService.Activities</x:String>
+      <x:String>UiPath.DataService.Definition</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>Feat_ForwordAssignment</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -107,6 +111,10 @@
       <AssemblyReference>System.Collections.Immutable</AssemblyReference>
       <AssemblyReference>System.Linq.Parallel</AssemblyReference>
       <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+      <AssemblyReference>netstandard</AssemblyReference>
+      <AssemblyReference>UiPath.DataService.Activities.Core</AssemblyReference>
+      <AssemblyReference>UiPath.DataService.Definition</AssemblyReference>
+      <AssemblyReference>DataService.Feat_ForwordAssignment</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
   <sap:WorkflowViewStateService.ViewState>
@@ -114,9 +122,10 @@
       <x:Boolean x:Key="ShouldExpandAll">False</x:Boolean>
     </scg:Dictionary>
   </sap:WorkflowViewStateService.ViewState>
-  <Sequence sap2010:Annotation.AnnotationText="Open applications used in the process and do necessary initialization procedures (e.g., login)." DisplayName="Initialize All Applications" sap:VirtualizedContainerService.HintSize="933.0891089108911,518.019801980198" sap2010:WorkflowViewState.IdRef="Sequence_9">
+  <Sequence sap2010:Annotation.AnnotationText="Open applications used in the process and do necessary initialization procedures (e.g., login)." DisplayName="Initialize All Applications" sap:VirtualizedContainerService.HintSize="666.950495049505,561.7425742574258" sap2010:WorkflowViewState.IdRef="Sequence_9">
     <Sequence.Variables>
-      <Variable x:TypeArguments="s:String[]" Name="sheetName" />
+      <Variable x:TypeArguments="x:Int64" Name="TotalEntitiesData" />
+      <Variable x:TypeArguments="scg:IList(f:FeatForwardEntities)" Name="EntitiesData" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -132,99 +141,140 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:LogMessage>
-    <Assign sap2010:Annotation.AnnotationText="It is dictinoary of (string,datatable)" DisplayName="New Dictinoary Assign" sap:VirtualizedContainerService.HintSize="449.5841584158416,87.44554455445545" sap2010:WorkflowViewState.IdRef="Assign_2">
-      <Assign.To>
-        <OutArgument x:TypeArguments="scg:Dictionary(x:String, sd:DataTable)">[out_dict_AllExcel_data]</OutArgument>
-      </Assign.To>
-      <Assign.Value>
-        <InArgument x:TypeArguments="scg:Dictionary(x:String, sd:DataTable)">[New Dictionary(Of String, System.Data.DataTable)]</InArgument>
-      </Assign.Value>
-      <sap:WorkflowViewStateService.ViewState>
-        <scg:Dictionary x:TypeArguments="x:String, x:Object">
-          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-          <x:Boolean x:Key="IsPinned">False</x:Boolean>
-          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
-        </scg:Dictionary>
-      </sap:WorkflowViewStateService.ViewState>
-    </Assign>
-    <Assign DisplayName="All sheet name from config Assign" sap:VirtualizedContainerService.HintSize="449.5841584158416,57.02970297029703" sap2010:WorkflowViewState.IdRef="Assign_3">
-      <Assign.To>
-        <OutArgument x:TypeArguments="s:String[]">[sheetName]</OutArgument>
-      </Assign.To>
-      <Assign.Value>
-        <InArgument x:TypeArguments="s:String[]">[in_Config("All_sheets_name").ToString().Split(",")]</InArgument>
-      </Assign.Value>
-      <sap:WorkflowViewStateService.ViewState>
-        <scg:Dictionary x:TypeArguments="x:String, x:Object">
-          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-          <x:Boolean x:Key="IsPinned">False</x:Boolean>
-        </scg:Dictionary>
-      </sap:WorkflowViewStateService.ViewState>
-    </Assign>
-    <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="Reading all the sheet data by sheet name which is in Workbook1(tracker)" DisplayName="For Each currentSheets" sap:VirtualizedContainerService.HintSize="449.5841584158416,100.75247524752476" sap2010:WorkflowViewState.IdRef="ForEach`1_2" Values="[sheetName]">
-      <ui:ForEach.Body>
-        <ActivityAction x:TypeArguments="x:String">
-          <ActivityAction.Argument>
-            <DelegateInArgument x:TypeArguments="x:String" Name="currentSheets" />
-          </ActivityAction.Argument>
-          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="449.5841584158416,227.16831683168317" sap2010:WorkflowViewState.IdRef="Sequence_20">
-            <Sequence.Variables>
-              <Variable x:TypeArguments="sd:DataTable" Name="dt_sheet" />
-            </Sequence.Variables>
-            <sap:WorkflowViewStateService.ViewState>
-              <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                <x:Boolean x:Key="IsPinned">False</x:Boolean>
-              </scg:Dictionary>
-            </sap:WorkflowViewStateService.ViewState>
-            <ui:ReadRange Range="{x:Null}" WorkbookPathResource="{x:Null}" AddHeaders="True" DataTable="[dt_sheet]" DisplayName="Read Range Workbook1(tracker)" sap:VirtualizedContainerService.HintSize="415.3663366336634,119.76237623762377" sap2010:WorkflowViewState.IdRef="ReadRange_6" SheetName="[currentSheets]" WorkbookPath="[CStr(in_Config(&quot;workbook1_tracker&quot;))]">
-              <sap:WorkflowViewStateService.ViewState>
-                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                </scg:Dictionary>
-              </sap:WorkflowViewStateService.ViewState>
-            </ui:ReadRange>
-            <Assign DisplayName="Assign datatable to dictionary" sap:VirtualizedContainerService.HintSize="415.3663366336634,47.52475247524753" sap2010:WorkflowViewState.IdRef="Assign_4">
-              <Assign.To>
-                <OutArgument x:TypeArguments="sd:DataTable">[out_dict_AllExcel_data(currentSheets)]</OutArgument>
-              </Assign.To>
-              <Assign.Value>
-                <InArgument x:TypeArguments="sd:DataTable">[dt_sheet]</InArgument>
-              </Assign.Value>
-              <sap:WorkflowViewStateService.ViewState>
-                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                </scg:Dictionary>
-              </sap:WorkflowViewStateService.ViewState>
-            </Assign>
-          </Sequence>
-        </ActivityAction>
-      </ui:ForEach.Body>
-      <sap:WorkflowViewStateService.ViewState>
-        <scg:Dictionary x:TypeArguments="x:String, x:Object">
-          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-          <x:Boolean x:Key="IsPinned">False</x:Boolean>
-          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
-        </scg:Dictionary>
-      </sap:WorkflowViewStateService.ViewState>
-    </ui:ForEach>
-    <Assign DisplayName="convert All the dictionary value into list" sap:VirtualizedContainerService.HintSize="449.5841584158416,115.00990099009901" sap2010:WorkflowViewState.IdRef="Assign_5">
-      <Assign.To>
-        <OutArgument x:TypeArguments="scg:List(sd:DataRow)">[out_list_totaltransaction]</OutArgument>
-      </Assign.To>
-      <Assign.Value>
-        <InArgument x:TypeArguments="scg:List(sd:DataRow)">[out_dict_AllExcel_data.Values.SelectMany(Function(dt) dt.AsEnumerable()).ToList()]</InArgument>
-      </Assign.Value>
+    <uda:QueryEntityRecords x:TypeArguments="f:FeatForwardEntities" ContinueOnError="False" DisplayName="Query Entity Records" EntityId="73084690-7a8c-f011-b3cd-002248a1642d" ExpansionDepth="2" sap:VirtualizedContainerService.HintSize="449.5841584158416,172.990099009901" sap2010:WorkflowViewState.IdRef="QueryEntityRecords`1_1" OutputRecords="[EntitiesData]" QueriedEntityId="73084690-7a8c-f011-b3cd-002248a1642d" Skip="0" SortAscending="True" SortByField="Id" TimeoutInMs="30000" Top="100" TotalRecords="[TotalEntitiesData]">
+      <uda:QueryEntityRecords.FilterArguments>
+        <uda:FilterArgument FilterActivityType="{x:Null}">
+          <uda:FilterArgument.Filter>
+            <uda:GroupFilter Index="0" Operator="AND">
+              <uda:GroupFilter.Filters>
+                <scg:List x:TypeArguments="uda:SimpleFilter" Capacity="16">
+                  <uda:SimpleFilter ExpressionValue="{x:Null}" FieldName="Id" FieldType="UiPath.DataService.Core.Models.EntityField" Operator="not empty" ValueIndex="0" />
+                  <uda:SimpleFilter ExpressionValue="{x:Null}" FieldName="AccountOwner" FieldType="UiPath.DataService.Core.Models.EntityField" Operator="not empty" ValueIndex="1" />
+                  <uda:SimpleFilter ExpressionValue="{x:Null}" FieldName="AccountOwnerEmail" FieldType="UiPath.DataService.Core.Models.EntityField" Operator="not empty" ValueIndex="2" />
+                  <uda:SimpleFilter ExpressionValue="{x:Null}" FieldName="CustomerCompany" FieldType="UiPath.DataService.Core.Models.EntityField" Operator="not empty" ValueIndex="3" />
+                  <uda:SimpleFilter ExpressionValue="{x:Null}" FieldName="CustomerFullName" FieldType="UiPath.DataService.Core.Models.EntityField" Operator="not empty" ValueIndex="4" />
+                  <uda:SimpleFilter ExpressionValue="{x:Null}" FieldName="CustomerTitle" FieldType="UiPath.DataService.Core.Models.EntityField" Operator="not empty" ValueIndex="5" />
+                  <uda:SimpleFilter ExpressionValue="{x:Null}" FieldName="CustomerWorkEmailonly" FieldType="UiPath.DataService.Core.Models.EntityField" Operator="not empty" ValueIndex="6" />
+                  <uda:SimpleFilter ExpressionValue="{x:Null}" FieldName="Justification" FieldType="UiPath.DataService.Core.Models.EntityField" Operator="not empty" ValueIndex="7" />
+                  <uda:SimpleFilter ExpressionValue="{x:Null}" FieldName="AreaSheet" FieldType="UiPath.DataService.Core.Models.EntityField" Operator="not empty" ValueIndex="8" />
+                  <uda:SimpleFilter ExpressionValue="{x:Null}" FieldName="HasAVPApprovedApprovedDeclinedPending" FieldType="UiPath.DataService.Core.Models.EntityField" Operator="=" ValueIndex="9" />
+                  <uda:SimpleFilter ExpressionValue="{x:Null}" FieldName="CompPassRegCode" FieldType="UiPath.DataService.Core.Models.EntityField" Operator="is empty" ValueIndex="10" />
+                  <uda:SimpleFilter ExpressionValue="{x:Null}" FieldName="datecodessenttorep" FieldType="UiPath.DataService.Core.Models.EntityField" Operator="is empty" ValueIndex="11" />
+                </scg:List>
+              </uda:GroupFilter.Filters>
+              <uda:GroupFilter.Groups>
+                <scg:List x:TypeArguments="uda:GroupFilter" Capacity="0" />
+              </uda:GroupFilter.Groups>
+            </uda:GroupFilter>
+          </uda:FilterArgument.Filter>
+        </uda:FilterArgument>
+      </uda:QueryEntityRecords.FilterArguments>
+      <uda:QueryEntityRecords.FilterValues>
+        <scg:List x:TypeArguments="InArgument" Capacity="16">
+          <x:Null />
+          <x:Null />
+          <x:Null />
+          <x:Null />
+          <x:Null />
+          <x:Null />
+          <x:Null />
+          <x:Null />
+          <x:Null />
+          <InArgument x:TypeArguments="x:String">approve</InArgument>
+          <x:Null />
+          <x:Null />
+        </scg:List>
+      </uda:QueryEntityRecords.FilterValues>
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
           <x:Boolean x:Key="IsPinned">False</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
-    </Assign>
-    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="449.5841584158416,47.52475247524753" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Build transcationData row successfully&quot;]">
+    </uda:QueryEntityRecords>
+    <ui:LogMessage DisplayName="Log Message - Feaching Entities" sap:VirtualizedContainerService.HintSize="449.5841584158416,173.94059405940595" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[TotalEntitiesData.ToString() + &quot; Total Data Feaching from Entities &quot;]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:LogMessage>
+    <If Condition="[TotalEntitiesData &lt;&gt; 0]" sap:VirtualizedContainerService.HintSize="449.5841584158416,57.02970297029703" sap2010:WorkflowViewState.IdRef="If_1">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468.59405940594064,279.44554455445547" sap2010:WorkflowViewState.IdRef="Sequence_10">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:InvokeCode ContinueOnError="{x:Null}" Code="Dim dt As New DataTable()&#xA;&#xA;' Get all properties of the entity type&#xA;Dim props =in_EntitiesData.First().GetType().GetProperties()&#xA;&#xA;' Create columns dynamically&#xA;For Each p In props&#xA;    dt.Columns.Add(p.Name, GetType(String)) ' keep all as string to avoid type issues&#xA;Next&#xA;&#xA;' Add rows&#xA;For Each rec In in_EntitiesData&#xA;    Dim row = dt.NewRow()&#xA;    For Each p In props&#xA;        Dim val = p.GetValue(rec, Nothing)&#xA;        row(p.Name) = If(val IsNot Nothing, val.ToString(), &quot;&quot;)&#xA;    Next&#xA;    dt.Rows.Add(row)&#xA;Next&#xA;&#xA;dt_datatable = dt&#xA;" DisplayName="Invoke Code -ConvertIntoDatatable" sap:VirtualizedContainerService.HintSize="434.3762376237624,57.02970297029703" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+            <ui:InvokeCode.Arguments>
+              <InArgument x:TypeArguments="scg:IList(f:FeatForwardEntities)" x:Key="in_EntitiesData">[EntitiesData]</InArgument>
+              <OutArgument x:TypeArguments="sd:DataTable" x:Key="dt_datatable">[inout_dtTransactions]</OutArgument>
+            </ui:InvokeCode.Arguments>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:InvokeCode>
+          <ui:LogMessage DisplayName="Log Message -Converted to datatable" sap:VirtualizedContainerService.HintSize="434.3762376237624,57.02970297029703" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;Entities Coverted to datatable successfully&quot;]">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:LogMessage>
+          <Assign DisplayName="Assign -if any data is feaching" sap:VirtualizedContainerService.HintSize="434.3762376237624,105.50495049504951" sap2010:WorkflowViewState.IdRef="Assign_2">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[out_total]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[inout_dtTransactions.Rows.Count.ToString()]</InArgument>
+            </Assign.Value>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </Assign>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="468.59405940594064,107.40594059405942" sap2010:WorkflowViewState.IdRef="Sequence_11">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Assign DisplayName="Assign -if No data is Featching" sap:VirtualizedContainerService.HintSize="434.3762376237624,47.52475247524753" sap2010:WorkflowViewState.IdRef="Assign_1">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[out_total]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[0.ToString()]</InArgument>
+            </Assign.Value>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </Assign>
+        </Sequence>
+      </If.Else>
+    </If>
+    <ui:LogMessage DisplayName="Log Message -DataTable confirmation" sap:VirtualizedContainerService.HintSize="449.5841584158416,47.52475247524753" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Build transcationData  successfully&quot;]">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">False</x:Boolean>
